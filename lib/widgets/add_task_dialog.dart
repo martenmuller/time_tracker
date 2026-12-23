@@ -21,9 +21,15 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text('Add Task'),
-      content: TextField(
+      content: TextFormField(
         controller: _controller,
         decoration: InputDecoration(labelText: 'Task Name'),
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return 'Please enter name Task';
+          }
+          return null;
+        },
       ),
       actions: [
         TextButton(

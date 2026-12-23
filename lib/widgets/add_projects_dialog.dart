@@ -18,9 +18,15 @@ class _AddProjectDialogState extends State<AddProjectDialog> {
   Widget build(BuildContext context) {
     return AlertDialog(
       title: Text('Add Project'),
-      content: TextField(
+      content: TextFormField(
         controller: _controller,
         decoration: InputDecoration(labelText: 'Project Name'),
+        validator: (value) {
+          if (value == null || value.isEmpty) {
+            return 'Please enter name Project';
+          }
+          return null;
+        },
       ),
       actions: [
         TextButton(
